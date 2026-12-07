@@ -11,9 +11,9 @@ Used by the [TurboWarp Packager](https://packager.turbowarp.org/), [forkphorus p
 ```sh
 git clone https://github.com/forkphorus/sb-downloader.git
 cd sb-downloader
-npm ci
-npm run build
-npm test
+pnpm ci
+pnpm run build
+pnpm test
 ```
 
 Open index.html in your browser to get the website.
@@ -22,10 +22,10 @@ Open index.html in your browser to get the website.
 
 We have a simple CLI. It's primarily intended to be a simple example of how to use the API, but may be useful on its own anyways. Probably requires Node version 14 or later.
 
-Install it from npm:
+Install it from pnpm:
 
 ```bash
-npm install --global @turbowarp/sbdl
+pnpm install --global @turbowarp/sbdl
 ```
 
 Use project IDs, project URLs, or other URLs to download projects. If multiple projects are specified, they will be downloaded sequentially.
@@ -40,10 +40,10 @@ sbdl https://packager.turbowarp.org/example.sb3
 
 Our JavaScript API works in Node.js and in browsers.
 
-You can install it from npm:
+You can install it from pnpm:
 
 ```bash
-npm install @turbowarp/sbdl
+pnpm install @turbowarp/sbdl
 ```
 
 ```js

@@ -20,7 +20,7 @@
   "types": "./lib/types/downloader.d.ts",
   "scripts": {
     "build": "rollup -c && tsc",
-    "prepublishOnly": "npm run build",
+    "prepublishOnly": "pnpm run build",
     "test": "node --test test/*.test.js",
     "watch": "rollup -c -w"
   },
