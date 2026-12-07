@@ -7,6 +7,7 @@
     "scratch"
   ],
   "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/forkphorus/sb-downloader.git"
