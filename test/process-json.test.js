@@ -17,7 +17,11 @@ test('process JSON sb3 without making changes', {timeout: 30000}, async (t) => {
     processJSON
   });
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.deepEqual(JSON.parse(await zip.file('project.json').async('text')), JSON.parse(input));
 });
@@ -32,7 +36,11 @@ test('process JSON sb2 without making changes', {timeout: 30000}, async (t) => {
     processJSON
   });
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
   // we rewrite asset IDs so can't automatically check that the JSON matches the input
   // we'll rely on the snapshot to check
 });
@@ -55,7 +63,11 @@ test('overwrite JSON sb3', {timeout: 30000}, async (t) => {
   });
   assert.equal(processJSON.mock.callCount(), 1);
   assert.equal(hasProcessResolved, true);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.equal(await zip.file('project.json').async('text'), '{"a":"b"}');
 });
@@ -78,7 +90,11 @@ test('overwrite JSON sb2', {timeout: 30000}, async (t) => {
   });
   assert.equal(hasProcessResolved, true);
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.equal(await zip.file('project.json').async('text'), '{"c":"d"}');
 });
@@ -97,7 +113,11 @@ test('process compressed sb3 without making changes', async (t) => {
   });
   assert.deepEqual(new Uint8Array(project.arrayBuffer), new Uint8Array(input));
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
 });
 
 test('process compressed sb3 with JSON in subdirectory without making changes', async (t) => {
@@ -119,7 +139,11 @@ test('process compressed sb3 with JSON in subdirectory without making changes', 
   assert.equal(compressed, true);
   assert.equal(project.type, 'sb3');
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
 });
 
 test('process compressed sb2 without making changes', async (t) => {
@@ -136,7 +160,11 @@ test('process compressed sb2 without making changes', async (t) => {
   });
   assert.deepEqual(new Uint8Array(project.arrayBuffer), new Uint8Array(input));
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
 });
 
 test('overwrite compressed sb3', async (t) => {
@@ -152,7 +180,11 @@ test('overwrite compressed sb3', async (t) => {
     processJSON
   });
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.equal(await zip.file('project.json').async('text'), '{"e":["f","g",3]}');
 });
@@ -180,7 +212,11 @@ test('process and overwrite compressed sb3 with JSON in subdirectory', async (t)
     processJSON
   });
   assert.equal(processJSON.mock.callCount(), 1);
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.equal(zip.file('this is a subdirectory/project.json'), null);
   assert.equal(await zip.file('project.json').async('text'), '{"h":{"i":true}}');

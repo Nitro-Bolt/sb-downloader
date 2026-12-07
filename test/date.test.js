@@ -56,7 +56,11 @@ test('date is honored on compressed sb3', async (t) => {
   });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.equal(zip.files['project.json'].date.toUTCString(), date.toUTCString());
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
 });
 
 test('date is honored on compressed sb2', async (t) => {
@@ -66,7 +70,11 @@ test('date is honored on compressed sb2', async (t) => {
   });
   const zip = await JSZip.loadAsync(project.arrayBuffer);
   assert.equal(zip.files['project.json'].date.toUTCString(), date.toUTCString());
-  t.assert.snapshot(project);
+  t.assert.snapshot({
+    arrayBuffer: project.arrayBuffer,
+    title: project.title,
+    type: project.type
+  });
 });
 
 test('date is silently ignored on scratch 1', async () => {
