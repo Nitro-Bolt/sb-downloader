@@ -23,5 +23,6 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
       - run: pnpm test
-      - run: pnpm publish
+      - run: npm stage publish --ignore-scripts

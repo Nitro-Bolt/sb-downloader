@@ -14,7 +14,10 @@ import environment from './environment.js';
  * @property {string} title
  * @property {ProjectType} type
  * @property {ArrayBuffer} arrayBuffer
+ * @property {{icon: ArrayBuffer | null, loading: ArrayBuffer | null, cursor: ArrayBuffer | null}} imageBuffers
  */
+
+const emptyImageBuffers = () => ({icon: null, loading: null, cursor: null});
 
 /**
  * @typedef Options
@@ -526,7 +529,8 @@ export const downloadProjectFromJSON = async (projectData, options) => {
   return {
     title: '',
     type,
-    arrayBuffer: zippedProject
+    arrayBuffer: zippedProject,
+    imageBuffers: emptyImageBuffers()
   };
 };
 
@@ -557,6 +561,7 @@ export const downloadProjectFromBuffer = async (data, options) => {
       title: '',
       type: 'sb',
       arrayBuffer: data,
+      imageBuffers: emptyImageBuffers()
     };
   }
 
@@ -611,24 +616,16 @@ export const downloadProjectFromBuffer = async (data, options) => {
   const projectData = ExtendedJSON.parse(projectDataText);
   const type = identifyProjectTypeFromJSON(projectData);
 
-  const imageBuffers = {
-    icon: null,
-    loading: null,
-    cursor: null
-  };
-
-  const iconPath = Object.keys(zip.files).filter(file => file.match(/^icon\.(png|jpg|jpeg|bmp|svg|ico)$/i));
-  const loadingPath = Object.keys(zip.files).filter(file => file.match(/^loading\.(png|jpg|jpeg|bmp|svg|ico)$/i));
-  const cursorPath = Object.keys(zip.files).filter(file => file.match(/^cursor\.(png|jpg|jpeg|bmp|svg|ico)$/i));
-
-  if (zip.file(iconPath)) {
-    imageBuffers.icon = await zip.file(iconPath).async('arraybuffer');
-  }
-  if (zip.file(loadingPath)) {
-    imageBuffers.loading = await zip.file(loadingPath).async('arraybuffer');
-  }
-  if (zip.file(cursorPath)) {
-    imageBuffers.cursor = await zip.file(cursorPath).async('arraybuffer');
+  const imageBuffers = emptyImageBuffers();
+  for (const path of Object.keys(zip.files)) {
+    const match = /^(icon|loading|cursor)\.(png|jpg|jpeg|bmp|svg|ico)$/i.exec(path);
+    if (match) {
+      const kind = match[1].toLowerCase();
+      if (imageBuffers[kind] === null) {
+        imageBuffers[kind] = await zip.file(path).async('arraybuffer');
+        throwIfAborted(options);
+      }
+    }
   }
 
   throwIfAborted(options);
